@@ -1,0 +1,43 @@
+# Temperature anomalies in northwestern Eurasia
+
+This project explores how monthly temperature anomalies vary across weather stations in northwestern Eurasia. The current analysis compares each month with the other 11 months of the same calendar year over 1940–2025.
+
+## Run the analysis
+
+Use Python 3.12 and install the dependency from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+Supply one UTF-8 CSV per station in the Taranix monthly export format. Use Russian month names, a semicolon delimiter and a decimal point. Each year and month pair must be unique. This example illustrates the format with synthetic values.
+
+```csv
+Год;Месяц;Температура (°C)
+1940;Январь;-2.5
+1940;Февраль;-1.3
+```
+
+To inspect a single station across all available years, run the following command. The annual column averages the available months, including in partial years.
+
+```sh
+python temperature_parser.py station_a.csv table.csv
+```
+
+For comparison, supply a label and a file path for each station.
+
+```sh
+python temperature_analysis.py results --station A station_a.csv --station B station_b.csv
+```
+
+## Reading the results
+
+The comparison uses years with all 12 months present at every supplied station. Adding a station can change the reference years and all calculated values. The scripts write UTF-8 CSV files with semicolons and decimal commas.
+
+| Output | Contents |
+| --- | --- |
+| `temperature_table.csv` | Monthly observations, annual means for complete years and monthly means over the common years |
+| `temperature_anomalies.csv` | Each observation minus that station's mean for the same calendar month, in °C, and the annual mean anomaly |
+| `temperature_correlations.csv` | Pearson correlation between each month's anomaly and the mean anomaly of the other 11 months, plus the number of common years |
+
+The correlations include long-term trends and use months both before and after the month of interest, where available within the year. A blank coefficient indicates an undefined correlation. Check the common year count against the study's 50-year selection criterion before interpreting the results. The script accepts shorter series for exploratory use.

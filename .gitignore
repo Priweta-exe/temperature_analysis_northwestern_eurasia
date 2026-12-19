@@ -1,0 +1,10 @@
+.codex-attachments/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.idea/
+.vscode/
+*.csv
+/analysis_*/
+/results/
