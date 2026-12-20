@@ -1,8 +1,10 @@
 # Temperature anomalies in northwestern Eurasia
 
-This project explores how monthly temperature anomalies vary across weather stations in northwestern Eurasia. The current analysis compares each month with the other 11 months of the same calendar year over 1940–2025.
+This project studies the persistence of monthly temperature anomalies in northwestern Eurasia over 1940–2025. The main analysis uses ECA&D daily observations and compares detrended temperatures one and two months apart.
 
-## Run the analysis
+See the [study protocol](research/protocol.md), [results for H1–H4](research/results.md), [reproduction guide](eca_inventory/README.md) and [terrain methods](eca_inventory/TERRAIN.md). These documents are in Russian.
+
+## Exploratory analysis of Taranix exports
 
 Use Python 3.12 and install the dependency from the repository root.
 

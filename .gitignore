@@ -8,3 +8,5 @@ __pycache__/
 *.csv
 /analysis_*/
 /results/
+/eca_inventory/protocol/
+/dem/

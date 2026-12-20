@@ -66,6 +66,40 @@ python eca_inventory/verify.py data --output eca_inventory/protocol
 
 Ссылки на архивы могут со временем отдавать новый выпуск. При несовпадении контрольных сумм проверка остановится. Исходные наблюдения и локальные результаты в репозиторий не входят.
 
+## Расчёты после проверки выборок
+
+Используйте Python 3.12 и зависимости из этой папки. В командах ниже data обозначает каталог архивов инвентаризации, maps — каталог с land.zip и lakes.zip из [описания рельефа](TERRAIN.md). Команды выполняются из корня проекта.
+
+```sh
+python eca_inventory/water.py maps --output eca_inventory/protocol
+python eca_inventory/analyze.py data --output eca_inventory/protocol
+python eca_inventory/coast.py
+python eca_inventory/spatial_checks.py data
+python eca_inventory/heatmap.py
+python eca_inventory/coast_plot.py
+```
+
+Для H4 после analyze.py выполните три команды из [инструкции по рельефу](TERRAIN.md), затем
+
+```sh
+python eca_inventory/h4.py
+python eca_inventory/h4_plot.py
+```
+
+Результаты сохраняются в eca_inventory/protocol. В CSV разделитель полей — точка с запятой, десятичный знак — запятая. В парной выборке P сохраняется один набор аномалий после проверки тождества двух версий на общих полных годах. Если наблюдения разойдутся, скрипт остановится.
+
+| Файлы | Содержание |
+|---|---|
+| water.csv, station_results.csv | Доли воды, география, веса и сезонные показатели |
+| anomalies.csv, correlations.csv, regional.csv | Месячные температуры, аномалии, корреляции станций и региональные средние |
+| paired_check.csv | Сравнение версий на общих датах |
+| coast_intervals.csv, weight_intervals.csv | Интервалы H1–H3 и проверка выбора весов |
+| diagnostics.csv, distance_groups.csv, spatial_checks.csv, water_models.csv | Остатки регрессий, группы расстояний, проверки сети и модели с долями воды |
+| h4_checks.csv, h4_stations.csv | Оценки H4 и влияние станций. SW — разность летнего и зимнего наклонов в первой таблице и разность сезонных корреляций во второй |
+| heatmap.html, coast.html, terrain.html, h4.html | Автономные графики |
+
+Основные выводы и ограничения приведены в [сводке результатов](../research/results.md).
+
 ## Источники
 
 We acknowledge the data providers in the ECA&D project. Klein Tank, A.M.G. and Coauthors, 2002. Daily dataset of 20th-century surface air temperature and precipitation series for the European Climate Assessment. Int. J. of Climatol., 22, 1441–1453. Data and metadata available at https://www.ecad.eu.
