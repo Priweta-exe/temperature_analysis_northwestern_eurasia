@@ -100,6 +100,30 @@ python eca_inventory/h4_plot.py
 
 Основные выводы и ограничения приведены в [сводке результатов](../research/results.md).
 
+## Дополнительные анализы по разделу 7
+
+После analyze.py выполните команды из корня проекта. Расчёт рельефа для этих этапов не требуется.
+
+```sh
+python eca_inventory/persistence_tables.py
+python eca_inventory/persistence_plot.py
+python eca_inventory/annual.py
+python eca_inventory/annual_plot.py
+```
+
+Для NB выполняются 5000 общих пятилетних блочных повторов с переоценкой трендов и границ групп в каждом повторе. Для двух этапов используются отдельные потоки PCG64 с SeedSequence([19402025, 7]) и SeedSequence([19402025, 8]). Для B и P сохраняются точечные оценки. Интервалы 95% поисковые, без поправок на множественные сравнения.
+
+| Файлы в eca_inventory/protocol | Содержание |
+|---|---|
+| persistence_station.csv | Границы терцилей стартового месяца, девять численностей переходов и превышения над фоном для каждой станции |
+| persistence_matrix.csv | Both из Starts — число переходов из начальной группы в целевую. Targets из Pairs — число попаданий в целевую группу среди всех тех же пар. Проценты усредняются с пространственными весами, численности суммируются без весов |
+| persistence_summary.csv, persistence_intervals.csv | Частоты, разности в процентных пунктах и интервалы. Band обозначает нижнюю границу группы в км (0, 25, 100, 200, 300), All — всю сеть, per100km — наклон с поправкой на широту и высоту. Сезон задан стартовым месяцем |
+| annual_years.csv, annual_station.csv | Годовые аномалии, категории лет, помесячные вклады в °C и оценки по станциям. Centered — отклонение от постоянной нормы, Detrended — остаток после удаления тренда |
+| annual_summary.csv, annual_contrasts.csv | Оценки по сети и парные разности. Month=0 — годовое среднее в группе, R11 — корреляция с остальными месяцами, R9 — с январём и маем–декабрём. Change — результат после удаления тренда минус исходный |
+| persistence.html, annual.html | Автономные интерактивные таблицы |
+
+Необязательная команда `python eca_inventory/annual_pilot.py` повторяет сравнение на шести исходных выгрузках Taranix. Для неё в корне проекта нужен ровно один файл с окончанием `station-ID.csv` для каждого ID из групп (6602, 6626, 6845) и (6617, 6824, 6565). Общие годы определяются внутри каждой тройки. Результат — annual_pilot.csv. Эти выгрузки не входят в репозиторий.
+
 ## Источники
 
 We acknowledge the data providers in the ECA&D project. Klein Tank, A.M.G. and Coauthors, 2002. Daily dataset of 20th-century surface air temperature and precipitation series for the European Climate Assessment. Int. J. of Climatol., 22, 1441–1453. Data and metadata available at https://www.ecad.eu.

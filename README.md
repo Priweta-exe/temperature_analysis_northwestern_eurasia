@@ -2,7 +2,7 @@
 
 This project studies the persistence of monthly temperature anomalies in northwestern Eurasia over 1940–2025. The main analysis uses ECA&D daily observations and compares detrended temperatures one and two months apart.
 
-See the [study protocol](research/protocol.md), [results for H1–H4](research/results.md), [reproduction guide](eca_inventory/README.md) and [terrain methods](eca_inventory/TERRAIN.md). These documents are in Russian.
+See the [study protocol](research/protocol.md), [results including warm and cold persistence and annual extremes](research/results.md), [reproduction guide](eca_inventory/README.md) and [terrain methods](eca_inventory/TERRAIN.md). These documents are in Russian.
 
 ## Exploratory analysis of Taranix exports
 
