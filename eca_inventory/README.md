@@ -124,6 +124,10 @@ python eca_inventory/annual_plot.py
 
 Необязательная команда `python eca_inventory/annual_pilot.py` повторяет сравнение на шести исходных выгрузках Taranix. Для неё в корне проекта нужен ровно один файл с окончанием `station-ID.csv` для каждого ID из групп (6602, 6626, 6845) и (6617, 6824, 6565). Общие годы определяются внутри каждой тройки. Результат — annual_pilot.csv. Эти выгрузки не входят в репозиторий.
 
+## Иллюстрации для статьи
+
+[Инструкция по сборке](FIGURES.md) охватывает семь основных рисунков, включая матрицы переходов, и один рисунок для приложения.
+
 ## Источники
 
 We acknowledge the data providers in the ECA&D project. Klein Tank, A.M.G. and Coauthors, 2002. Daily dataset of 20th-century surface air temperature and precipitation series for the European Climate Assessment. Int. J. of Climatol., 22, 1441–1453. Data and metadata available at https://www.ecad.eu.
