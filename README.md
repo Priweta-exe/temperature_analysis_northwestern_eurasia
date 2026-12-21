@@ -4,6 +4,8 @@ This project studies the persistence of monthly temperature anomalies in northwe
 
 See the [study protocol](research/protocol.md), [post-review addendum](research/protocol_addendum_1_2.md), [results including warm and cold persistence and annual extremes](research/results.md), [reproduction guide](eca_inventory/README.md) and [terrain methods](eca_inventory/TERRAIN.md). These documents are in Russian.
 
+The [first-draft audit](research/audit_draft_1.md) records the numerical checks, figure comparisons and remaining protocol issues. After generating the tables, run `python eca_inventory/check_manuscript.py` to cross-check the estimates.
+
 ## Exploratory analysis of Taranix exports
 
 Use Python 3.12 and install the dependency from the repository root.
