@@ -14,6 +14,7 @@ The [first-draft audit](research/audit_draft_1.md) records the numerical checks,
 | C. Observation periods and month boundaries | [Plan](research/time_plan.md) and [report](research/time_results.md) | [Tables](results/time/), [calendar windows](results/time/calendar.png) and [intervals](results/time/time.png) |
 | D. Pearson, Fisher and Spearman | [Methods and findings](research/correlation_check.md) | [Estimates and paired differences](results/correlation_check.csv) |
 | E. Coastal geography | [Plan](research/sea_plan.md) and [report](research/sea_results.md) | [Tables](results/sea/), [coastal gradient](results/sea/coast.png), [sensitivity](results/sea/sensitivity.png) and [residual maps](results/sea/residuals.png) |
+| F. Warm and cold persistence | [Plan](research/repeat_plan.md), [report](research/repeat_results.md) and [February literature review](research/february_literature.md) | [Tables](results/repeat/), [monthly transitions](results/repeat/months.png) and [seasonal contrasts](results/repeat/seasons.png) |
 
 Download the map and open it locally in a browser. Each report includes reproduction commands. We acknowledge the [ECA&D data providers](eca_inventory/README.md#источники). The repository excludes raw daily observations.
 
