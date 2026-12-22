@@ -100,6 +100,18 @@ python eca_inventory/h4_plot.py
 
 Основные выводы и ограничения приведены в [сводке результатов](../research/results.md).
 
+## Проверки D и E после рецензирования
+
+После `coast.py` из корня проекта выполните следующие команды. В папке `data` нужны `coastline.zip` для расчёта и `land.zip`, `lakes.zip` для карт.
+
+```sh
+python eca_inventory/correlation_check.py
+python eca_inventory/sea_checks.py data
+python eca_inventory/sea_plot.py data
+```
+
+[Сравнение корреляций](../research/correlation_check.md) даёт [таблицу оценок](../results/correlation_check.csv). [Географический анализ](../research/sea_results.md) сохраняет [таблицы и рисунки](../results/sea/). Обе проверки используют исходную выборку NB.
+
 ## Дополнительные анализы по разделу 7
 
 После analyze.py выполните команды из корня проекта. Расчёт рельефа для этих этапов не требуется.

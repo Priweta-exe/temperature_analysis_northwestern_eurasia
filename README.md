@@ -12,6 +12,8 @@ The [first-draft audit](research/audit_draft_1.md) records the numerical checks,
 |---|---|---|
 | B. Spatial weights | [Plan](research/weighting_plan.md) and [report](research/weighting_results.md) | [Tables and figure](results/weighting/) and [interactive map](results/weighting/map.html) |
 | C. Observation periods and month boundaries | [Plan](research/time_plan.md) and [report](research/time_results.md) | [Tables](results/time/), [calendar windows](results/time/calendar.png) and [intervals](results/time/time.png) |
+| D. Pearson, Fisher and Spearman | [Methods and findings](research/correlation_check.md) | [Estimates and paired differences](results/correlation_check.csv) |
+| E. Coastal geography | [Plan](research/sea_plan.md) and [report](research/sea_results.md) | [Tables](results/sea/), [coastal gradient](results/sea/coast.png), [sensitivity](results/sea/sensitivity.png) and [residual maps](results/sea/residuals.png) |
 
 Download the map and open it locally in a browser. Each report includes reproduction commands. We acknowledge the [ECA&D data providers](eca_inventory/README.md#источники). The repository excludes raw daily observations.
 
