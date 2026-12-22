@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Размер сетки и вес станций</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;color:#173548;background:#f6f7f5;max-width:1180px;margin:auto;padding:2vw}h1{font-size:clamp(23px,3vw,34px);margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0 14px}small,footer{font-size:13px;color:#496477}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}aside,section{background:white;border:1px solid #dfe6e7;border-radius:10px;padding:14px;min-width:0}svg{display:block;width:100%;margin:8px 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}input{accent-color:#006d66;max-width:100%}button{padding:5px 12px;border:1px solid #b1c7ce;border-radius:6px;color:#115e57;background:white;cursor:pointer}
+input,button{vertical-align:middle}label{cursor:pointer}circle:hover,circle:focus{stroke:#121a20;stroke-width:6;outline:none}
+.ranges{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:14px}.ranges label{flex:1;min-width:125px}.ranges input{width:100%}
+.key{display:flex;justify-content:space-between;font-size:13px}#bar{height:7px;background:linear-gradient(to right,#ba4a22,#f3bb91,#eeeeea,#78b6d9,#105493);margin:6px 0}
+table{width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:6px 2px;border-bottom:1px solid #e1eaec}td:first-child,th:first-child{text-align:left}th{font-size:13px}td:nth-child(2){color:#006d66;font-weight:bold}
+#info{background:#edf5f5;padding:10px;margin:12px 0;font-size:14px;min-height:72px}footer{margin-top:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}body{padding:12px}aside,section{padding:10px}}
+</style>
+<h1>Как сетка меняет вес станций</h1>
+<p>235 станций · 1940–2025 гг. · Цвет показывает разность зимней и летней корреляций. Площадь круга пропорциональна весу станции.</p>
+<main><section>
+<fieldset><b>Сторона ячейки</b><label><input name="grid" type="radio" value="50">50 км</label>
+<label><input name="grid" type="radio" value="100" checked>100 км</label>
+<label><input name="grid" type="radio" value="200">200 км</label><button id="reset">Сбросить</button></fieldset>
+<div class="ranges"><label>Сдвиг по X <b id="dx"></b><input type="range" min="0" max="9" value="0" id="x"></label>
+<label>Сдвиг по Y <b id="dy"></b><input type="range" min="0" max="9" value="0" id="y"></label></div>
+<svg viewBox="0 0 3100 2680" aria-label="Сеть метеостанций и границы ячеек">
+<image href="data:image/png;base64,@@MAP@@" width="3100" height="2680"/>
+<path id="lines" stroke="#356578" stroke-width="1.7" opacity=".32" fill="none"/><g id="dots"></g>
+<circle id="halo" fill="none" stroke="#132f43" stroke-width="5" pointer-events="none"/></svg>
+<div id="bar"></div><div class="key"><span>−0,36 · сильнее летом</span><span>0</span><span>сильнее зимой · +0,36</span></div>
+</section>
+<aside><h2 id="heading"></h2>
+<table><thead><tr><th>Оценка</th><th>Сейчас</th><th>База 100 км</th><th>Сдвиг</th></tr></thead><tbody id="effects"></tbody></table>
+<p><small>H1 — зима минус лето. H2 — наклон средней корреляции. H3 — наклон разности «лето минус зима». Наклоны даны на 100 км от моря при одинаковых широте и высоте.</small></p>
+<h2>Доля стран и сезонный контраст</h2>
+<table><thead><tr><th>Страна</th><th>Вес</th><th>База 100 км</th><th>Зима − лето</th></tr></thead><tbody id="countries"></tbody></table>
+<div id="info" aria-live="polite"></div>
+<small>Выбери станцию на карте или в списке. Два ряда Skara расположены в одной точке.</small>
+<select id="pick" aria-label="Выбрать станцию" style="width:100%;margin:8px 0;padding:6px"></select>
+<p><small>В каждой занятой ячейке её вес поровну распределён между станциями. База — сетка 100 км без сдвига. Показаны точечные оценки по выбранной сети. Дания представлена одним пунктом.</small></p></aside></main>
+<footer>Данные ECA&D Non-blended · Natural Earth Admin 1 · Равновеликая проекция Ламберта · Сдвиги прибавляются к координатам перед делением на размер ячейки.</footer>
+<script>
+const stations=@@STATIONS@@, runs=@@RESULTS@@;
+const el=id=>document.getElementById(id);
+const labels={SE:'Швеция',NO:'Норвегия',FI:'Финляндия',RU:'Россия',DK:'Дания'};
+const fmt=(x,n=4)=>x.toFixed(n).replace('.',',').replace('-','−');
+const pct=x=>fmt(100*x,2)+'%';
+const base=runs.find(t=>t.Size===100 && t.DX===0 && t.DY===0);
+function weights(t){
+ const keys=stations.map(s=>Math.floor((s.X+t.DX)/t.Size)+'/'+Math.floor((s.Y+t.DY)/t.Size));
+ const counts=new Map();
+ for(const k of keys)counts.set(k,(counts.get(k)||0)+1);
+ if(counts.size!==t.Cells)throw Error('Несовпадение числа ячеек');
+ const w=keys.map(k=>1/(counts.size*counts.get(k)));
+ const shares={},means={};
+ for(const c of Object.keys(labels)){
+  shares[c]=0;means[c]=0;
+  stations.forEach((s,i)=>{if(s.Country===c){shares[c]+=w[i];means[c]+=w[i]*(s.W-s.S)}});
+  means[c]/=shares[c];
+ }
+ return {w,shares,means};
+}
+const fixed=weights(base);
+let current;
+function select(i){
+ el('pick').value=i;
+ const s=stations[i];
+ for(const [k,v] of Object.entries({cx:1300+s.X,cy:1610-s.Y,r:Math.sqrt(current.w[i])*248+12}))el('halo').setAttribute(k,v);
+ el('info').textContent=s.Station+' · '+labels[s.Country]+' · '+s.Full_years+' полных лет. Вес '+pct(current.w[i])+' (база '+pct(fixed.w[i])+'). Зима '+fmt(s.W,3)+', лето '+fmt(s.S,3)+', разность '+fmt(s.W-s.S,3)+'.';
+}
+function render(){
+ const size=+document.querySelector('[name=grid]:checked').value;
+ const dx=el('x').value*size/10,dy=el('y').value*size/10;
+ const t=runs.find(a=>a.Size===size && a.DX===dx && a.DY===dy);
+ current=weights(t);
+ el('dx').textContent=dx+' км';el('dy').textContent=dy+' км';
+ el('heading').textContent='Занято ячеек — '+t.Cells;
+ let path='';
+ for(let x=1300-dx-30*size;x<=3100;x+=size)if(x>=0)path+='M'+x+' 0v2680';
+ for(let y=1610+dy-40*size;y<=2680;y+=size)if(y>=0)path+='M0 '+y+'h3100';
+ el('lines').setAttribute('d',path);
+ el('effects').innerHTML=['H1','H2','H3'].map(k=>'<tr><td>'+k+'</td><td>'+fmt(t[k])+'</td><td>'+fmt(base[k])+'</td><td>'+fmt(t[k]-base[k])+'</td></tr>').join('');
+ el('countries').innerHTML=Object.keys(labels).map(c=>'<tr><td>'+labels[c]+'</td><td>'+pct(current.shares[c])+'</td><td>'+pct(fixed.shares[c])+'</td><td>'+fmt(current.means[c],3)+'</td></tr>').join('');
+ Array.from(el('dots').children).forEach((node,i)=>node.setAttribute('r',Math.sqrt(current.w[i])*248));
+ select(+el('pick').value);
+}
+stations.forEach((s,i)=>{
+ const node=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ for(const [k,v] of Object.entries({cx:1300+s.X,cy:1610-s.Y,fill:s.color,stroke:'#233c4d','stroke-width':1.8}))node.setAttribute(k,v);
+ node.addEventListener('pointerenter',()=>select(i));node.addEventListener('click',()=>select(i));
+ el('dots').append(node);
+});
+stations.map((s,i)=>[s.Station+' · '+s.STAID,i]).sort().forEach(([name,i])=>el('pick').add(new Option(name,i)));
+el('pick').value=stations.findIndex(s=>s.STAID===189);
+el('pick').onchange=()=>select(+el('pick').value);
+document.querySelectorAll('input').forEach(node=>node.oninput=render);
+el('reset').onclick=()=>{el('x').value=el('y').value=0;document.querySelector('[value="100"][name=grid]').checked=true;render()};
+render();
+</script></html>

@@ -6,6 +6,15 @@ See the [study protocol](research/protocol.md), [post-review addendum](research/
 
 The [first-draft audit](research/audit_draft_1.md) records the numerical checks, figure comparisons and remaining protocol issues. After generating the tables, run `python eca_inventory/check_manuscript.py` to cross-check the estimates.
 
+## Post-review sensitivity checks
+
+| Stage | Methods and findings (Russian) | Derived results |
+|---|---|---|
+| B. Spatial weights | [Plan](research/weighting_plan.md) and [report](research/weighting_results.md) | [Tables and figure](results/weighting/) and [interactive map](results/weighting/map.html) |
+| C. Observation periods and month boundaries | [Plan](research/time_plan.md) and [report](research/time_results.md) | [Tables](results/time/), [calendar windows](results/time/calendar.png) and [intervals](results/time/time.png) |
+
+Download the map and open it locally in a browser. Each report includes reproduction commands. We acknowledge the [ECA&D data providers](eca_inventory/README.md#источники). The repository excludes raw daily observations.
+
 ## Exploratory analysis of Taranix exports
 
 Use Python 3.12 and install the dependency from the repository root.
