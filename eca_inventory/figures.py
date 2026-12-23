@@ -61,14 +61,12 @@ def shade(ax,x,y,value,scale,label,width=1,height=1):
             size=8.5)
 
 
-def coverage(path):
+def basemap(ax, path):
     import shapefile
     import shapely as sh
     from shapely.geometry import shape
     from matplotlib.path import Path as PlotPath
     from matplotlib.patches import PathPatch
-    f=canvas('Станции и полнота наблюдений','235 станций ECA&D Non-blended   ·   1940–2025 гг.   ·   153 занятые ячейки 100 × 100 км',6.55)
-    ax=f.add_axes([.02,.105,.96,.80],facecolor='#e4f2f6')
     ax.set_aspect('equal')
     ax.set_xlim(-1300,1800)
     ax.set_ylim(-1070,1610)
@@ -97,6 +95,12 @@ def coverage(path):
     for lon in range(-20,100,10):
         lat=np.arange(46,83,.2)
         ax.plot(*project(np.full_like(lat,lon),lat).T,color='#8faab4',lw=.43,ls=':')
+
+
+def coverage(path):
+    f=canvas('Станции и полнота наблюдений','235 станций ECA&D Non-blended   ·   1940–2025 гг.   ·   153 занятые ячейки 100 × 100 км',6.55)
+    ax=f.add_axes([.02,.105,.96,.80],facecolor='#e4f2f6')
+    basemap(ax, path)
     for x,y,t in [(-1000,510,'Норвежское\nморе'),(646,1360,'Баренцево море'),
                   (935,-635,'РОССИЯ'),(-463,-36,'ШВЕЦИЯ'),(148,85,'ФИНЛЯНДИЯ'),
                   (-937,145,'НОРВЕГИЯ'),(-1050,-705,'ДАНИЯ')]:
